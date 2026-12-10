@@ -1,29 +1,62 @@
 # Arithmetic Operations Using Multiple Inheritance in Python
 
-This Python program demonstrates **multiple inheritance** by performing basic arithmetic operations — Addition, Subtraction, and Division — using three classes.
+This Python program demonstrates **multiple inheritance** by performing addition, subtraction, and division using three classes.
 
 ## 🎯 Aim
 
-To write a Python program to calculate **Add, Sub & Division** using **Multiple Inheritance**.
+To write a Python program to calculate addition, subtraction, and division using multiple inheritance.
 
 ## 🧠 Algorithm
 
-1. **Define `Calculation1` class**
-   - Contains `Summation(a, b)` method to return the sum of two numbers.
-2. **Define `Calculation2` class**
-   - Contains `Subtraction(a, b)` method to return the difference of two numbers.
-3. **Define `Derived` class**
-   - Inherits from both `Calculation1` and `Calculation2`.
-   - Contains `Division(a, b)` method to return the division result.
-4. **Input**
-   - Prompt the user to enter two numbers.
-5. **Process**
-   - Create an object of the `Derived` class.
-   - Call `Summation`, `Subtraction`, and `Division` methods.
-6. **Output**
-   - Display the results of the three operations.
+1. Define a `Calculation1` class with a `Summation(a, b)` method.
+2. Define a `Calculation2` class with a `Subtraction(a, b)` method.
+3. Define a `Derived` class that inherits from both `Calculation1` and `Calculation2`.
+4. Add a `Division(a, b)` method in the `Derived` class.
+5. Get two numbers from the user.
+6. Create an object of `Derived`, call all three methods, and display the results.
+7. Check that the second number is not zero before performing division.
 
-## 💻 Program 
-Add code here
+## 💻 Program
+```python
+class Calculation1:
+    def Summation(self, a, b):
+        return a + b
+
+
+class Calculation2:
+    def Subtraction(self, a, b):
+        return a - b
+
+
+class Derived(Calculation1, Calculation2):
+    def Division(self, a, b):
+        if b == 0:
+            return None
+        return a / b
+
+
+a = float(input("Enter first number: "))
+b = float(input("Enter second number: "))
+
+obj = Derived()
+
+print("Addition:", obj.Summation(a, b))
+print("Subtraction:", obj.Subtraction(a, b))
+
+if b == 0:
+    print("Division: Cannot divide by zero")
+else:
+    print("Division:", obj.Division(a, b))
+```
+
 ## Output Example
+```text
+Enter first number: 20
+Enter second number: 5
+Addition: 25.0
+Subtraction: 15.0
+Division: 4.0
+```
 
+## Result
+Thus, the Python program demonstrating multiple inheritance to perform addition, subtraction, and division was executed successfully.
